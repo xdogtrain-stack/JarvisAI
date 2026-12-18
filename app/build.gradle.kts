@@ -21,7 +21,7 @@ android {
     setProperty("archivesBaseName", "jarvis")
 
     defaultConfig {
-        applicationId = "com.jarvis.assistant"
+        applicationId = "com.jarvis.assistant.pt"
         minSdk = 26
         targetSdk = 34
         versionCode = (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1) + 100
@@ -49,12 +49,12 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("shared")
+            // Use the normal Android debug key for the experimental PT build.
         }
         debug {
             // Same key for every build (local + CI) so a new APK installs over the
             // previous one instead of failing with "App not installed".
-            signingConfig = signingConfigs.getByName("shared")
+            // Use the normal Android debug key for the experimental PT build.
         }
     }
 

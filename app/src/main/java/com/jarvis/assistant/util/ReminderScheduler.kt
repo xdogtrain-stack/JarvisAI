@@ -15,9 +15,11 @@ import java.util.concurrent.atomic.AtomicInteger
 class ReminderScheduler(private val context: Context) {
 
     fun scheduleInMinutes(minutes: Int, message: String): String {
-        if (minutes <= 0) return "Please specify a valid time, sir."
+        val pt = SettingsManager(context).getAssistantLanguage().startsWith("pt", true)
+        if (minutes <= 0) return if (pt) "Indica uma hora válida." else "Please specify a valid time, sir."
+        if (pt && !NotificationManagerCompat.from(context).areNotificationsEnabled()) return "Ativa as notificações do JARVIS para receber lembretes."
         val triggerAt = System.currentTimeMillis() + minutes * 60_000L
-        val id = nextId.incrementAndGet()
+        val id = java.util.UUID.randomUUID().hashCode() and Int.MAX_VALUE
         val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val intent = Intent(context, ReminderReceiver::class.java).apply {
             action = ACTION_FIRE
@@ -30,16 +32,18 @@ class ReminderScheduler(private val context: Context) {
         )
         return try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi)
+                if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) {
+                    am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi)
+                } else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi)
             } else {
                 am.set(AlarmManager.RTC_WAKEUP, triggerAt, pi)
             }
             val note = message.ifBlank { "your reminder" }
-            "Understood, sir. I'll remind you about $note in $minutes minutes."
+            if (pt) "Lembrete criado: $note." else "Understood, sir. I'll remind you about $note in $minutes minutes."
         } catch (_: SecurityException) {
-            "Alarm permission is restricted, sir. Allow exact alarms in system settings."
+            if (pt) "Não consegui criar o lembrete. Verifica as permissões de alarmes." else "Alarm permission is restricted, sir. Allow exact alarms in system settings."
         } catch (_: Exception) {
-            "I couldn't set that reminder, sir."
+            if (pt) "Não consegui criar o lembrete." else "I couldn't set that reminder, sir."
         }
     }
 
@@ -65,7 +69,7 @@ class ReminderReceiver : BroadcastReceiver() {
         mgr.createNotificationChannel(ch)
         val notif = NotificationCompat.Builder(context, ReminderScheduler.CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-            .setContentTitle("J.A.R.V.I.S. Reminder")
+            .setContentTitle("J.A.R.V.I.S. — Lembrete")
             .setContentText(msg)
             .setStyle(NotificationCompat.BigTextStyle().bigText(msg))
             .setPriority(NotificationCompat.PRIORITY_HIGH)

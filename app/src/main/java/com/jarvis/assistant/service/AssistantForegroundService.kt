@@ -619,6 +619,7 @@ class AssistantForegroundService : Service() {
                 val sm = SettingsManager(this)
                 val name = sm.getUserName().trim().lowercase()
                 when {
+                    sm.getAssistantLanguage().startsWith("pt", true) -> "Diz, estou a ouvir."
                     name in listOf("ma'am", "madam", "mam", "miss", "mrs", "ms") -> "Yes ma'am"
                     name.endsWith("a") || name in listOf("priya", "neha", "anjali", "riya", "shreya", "kavya") -> "Yes ma'am"
                     else -> "Yes sir"
@@ -665,7 +666,7 @@ class AssistantForegroundService : Service() {
                             s.equals("yes ma'am", true) ||
                             s.equals("yes mam", true) ||
                             s.equals("yes", true) ||
-                            s.equals("listening", true)
+                            s.equals("listening", true) || s.equals("Diz, estou a ouvir.", true)
                         android.util.Log.i("JarvisService", "STT result: [$s] echo=$echo")
                         if (s.isNotBlank() && !echo) {
                             handleUserSpeech(s)
@@ -699,7 +700,7 @@ class AssistantForegroundService : Service() {
                                 "JarvisService",
                                 "No command after wake (error $code) — prompting once"
                             )
-                            try { tts.speak("I'm listening, sir.") } catch (_: Exception) {}
+                            try { tts.speak(if (SettingsManager(this).getAssistantLanguage().startsWith("pt", true)) "Estou a ouvir." else "I'm listening, sir.") } catch (_: Exception) {}
                             val wait = object : Runnable {
                                 override fun run() {
                                     if (!listenCycleRunning) return
@@ -911,10 +912,11 @@ class AssistantForegroundService : Service() {
 
     private suspend fun processSpeech(speech: String): Pair<String, Boolean> {
 
+        val portuguese = SettingsManager(this).getAssistantLanguage().startsWith("pt", true)
         // Multi-command: split and run each segment through offline brain + executor path once
         try {
             val segments = com.jarvis.assistant.util.CommandChainSplitter.split(speech)
-            if (segments != null && segments.size >= 2 && segments.size <= 5) {
+            if (!portuguese && segments != null && segments.size >= 2 && segments.size <= 5) {
                 val replies = mutableListOf<String>()
                 for ((i, seg) in segments.withIndex()) {
                     val one = try {
@@ -973,6 +975,13 @@ class AssistantForegroundService : Service() {
                     }
                 }
             }
+        }
+
+        if (portuguese) {
+            val answer = withContext(Dispatchers.IO) { com.jarvis.assistant.util.PortugueseCommands(this@AssistantForegroundService).handle(speech) }
+            if (answer != null) return answer to false
+            val response = withContext(Dispatchers.IO) { com.jarvis.assistant.util.PortugueseGemini(this@AssistantForegroundService).ask(speech) }
+            return response to false
         }
 
         weatherReplyIfAsked(speech)?.let {

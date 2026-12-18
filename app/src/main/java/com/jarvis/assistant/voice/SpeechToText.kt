@@ -221,6 +221,7 @@ class SpeechToText(private val context: Context) {
         val boost = listOf(
             "jarvis", "screen", "analyze", "analyse", "weather", "mausam",
             "remember", "macro", "whatsapp", "call", "brief", "morning",
+            "anota", "lembra", "notas", "tarefas", "agenda",
             "chrome", "bluetooth", "flashlight", "volume", "alarm",
             "message", "contact", "open", "play", "set", "timer",
             "कॉल", "फोन", "मैसेज", "खोलो", "अलार्म", "टाइमर", "जार्विस",
@@ -244,7 +245,7 @@ class SpeechToText(private val context: Context) {
         // Android 14+ can switch between the primary language and the device's
         // other installed languages mid-utterance. This is what makes mixed
         // Hindi/English ("whatsapp kholo") work in a single recognizer session.
-        if (Build.VERSION.SDK_INT >= 34) {
+        if (Build.VERSION.SDK_INT >= 34 && !language.startsWith("pt")) {
             putExtra("android.speech.extra.ENABLE_LANGUAGE_SWITCH", true)
             putExtra("android.speech.extra.ENABLE_LANGUAGE_DETECTION", true)
         }
@@ -269,6 +270,7 @@ class SpeechToText(private val context: Context) {
             "auto"
         }
         return when {
+            pref.startsWith("pt") -> "pt-PT"
             pref.startsWith("hi") || pref.contains("hindi") -> "hi-IN"
             pref.startsWith("en-gb") || pref == "en-gb" -> "en-GB"
             pref.startsWith("en") || pref.contains("english") -> "en-IN"
@@ -278,7 +280,11 @@ class SpeechToText(private val context: Context) {
     }
 
     private fun fallbackLanguage(): String =
-        if (primaryLanguage().startsWith("hi")) "en-IN" else "hi-IN"
+        when {
+            primaryLanguage().startsWith("pt") -> "pt-PT"
+            primaryLanguage().startsWith("hi") -> "en-IN"
+            else -> "hi-IN"
+        }
 
     fun destroy() {
         isListeningContinuously = false

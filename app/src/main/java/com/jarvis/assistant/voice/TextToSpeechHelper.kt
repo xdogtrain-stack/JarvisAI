@@ -84,7 +84,7 @@ class TextToSpeechHelper(context: Context) {
         if (cleaned.isEmpty()) return
 
         // 1) Prefer ElevenLabs for real human voice when enabled + key present
-        val preferCloud = settings.getPreferCloudVoice()
+        val preferCloud = settings.getPreferCloudVoice() && !settings.getAssistantLanguage().startsWith("pt", true)
         if (preferCloud && eleven.isConfigured) {
             scope.launch {
                 try {
@@ -122,7 +122,7 @@ class TextToSpeechHelper(context: Context) {
             return
         }
         // Prefer Piper when native stack is ready
-        if (piper.isReady) {
+        if (piper.isReady && !settings.getAssistantLanguage().startsWith("pt", true)) {
             try {
                 piper.stop()
                 val ok = piper.speak(text)
@@ -262,7 +262,9 @@ class TextToSpeechHelper(context: Context) {
 
             // Try the preferred language first, then always keep English fallbacks
             // so a missing language pack can never leave JARVIS mute.
-            val candidates = if (wantsHindi) {
+            val candidates = if (pref.startsWith("pt")) {
+                listOf(Locale("pt", "PT"), Locale("pt", "BR"), Locale.UK)
+            } else if (wantsHindi) {
                 listOf(
                     Locale("hi", "IN"),
                     Locale("en", "GB"),

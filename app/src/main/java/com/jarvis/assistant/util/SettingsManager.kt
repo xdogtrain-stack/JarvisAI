@@ -34,7 +34,7 @@ class SettingsManager(context: Context) {
         prefs.edit().putBoolean("prefer_cloud_voice", enabled).apply()
 
     // Language: "auto" | "en" | "hi" | "en-GB"
-    fun getAssistantLanguage(): String = prefs.getString("assistant_lang", "auto") ?: "auto"
+    fun getAssistantLanguage(): String = prefs.getString("assistant_lang", "pt-PT") ?: "pt-PT"
     fun setAssistantLanguage(lang: String) = prefs.edit().putString("assistant_lang", lang).apply()
 
     // UI

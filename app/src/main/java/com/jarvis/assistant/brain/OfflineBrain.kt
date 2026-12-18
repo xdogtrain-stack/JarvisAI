@@ -40,6 +40,9 @@ class OfflineBrain(
     fun handle(rawText: String): String? {
         val text = rawText.trim()
         if (text.isBlank()) return null
+        if (settings.getAssistantLanguage().startsWith("pt", true)) {
+            return com.jarvis.assistant.util.PortugueseCommands(context).handle(text)
+        }
         val cmd = com.jarvis.assistant.util.SpeechNormalizer.normalize(text)
 
         // Add to conversation history

@@ -436,7 +436,7 @@ class SettingsActivity : AppCompatActivity() {
         })
 
         root.addView(sectionCard {
-            addView(sectionTitle("Voice & Language"))
+            addView(sectionTitle("Voz e idioma"))
             addView(bodyText(
                 "Speech recognition uses the selected language. AUTO works best for " +
                 "Hindi-English mix (\"WhatsApp kholo\", \"call Pita ji\"). If a command " +
@@ -445,9 +445,24 @@ class SettingsActivity : AppCompatActivity() {
             lateinit var languageBtn: Button
             languageBtn = hudButton(languageLabel()) {
                 languageBtn.text = cycleLanguage()
-                toast("Speech language updated. The next command uses it.")
+                toast("Idioma atualizado. Será usado no próximo comando.")
             }
             addView(languageBtn)
+            addView(hudButton("NOTAS, TAREFAS E LEMBRETES") {
+                val pt = com.jarvis.assistant.util.PortugueseCommands(this@SettingsActivity)
+                androidx.appcompat.app.AlertDialog.Builder(this@SettingsActivity).setTitle("Organização pessoal").setMessage(pt.overview()).setPositiveButton("Fechar", null).show()
+            })
+            addView(hudButton("CONFIGURAR GEMINI (OPCIONAL)") {
+                val key = EditText(this@SettingsActivity).apply {
+                    hint = "Chave da API do Gemini"
+                    inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+                }
+                val prefs = getSharedPreferences("jarvis_pt_cloud", MODE_PRIVATE)
+                androidx.appcompat.app.AlertDialog.Builder(this@SettingsActivity).setTitle("Gemini")
+                    .setMessage("A chave é guardada neste tablet. Só perguntas não reconhecidas localmente são enviadas ao Gemini. As notas não são enviadas automaticamente. A API tem limites e pode ter custos. Obtém uma chave no Google AI Studio.")
+                    .setView(key).setPositiveButton("Guardar") { _, _ -> prefs.edit().putString("key", key.text.toString().trim()).apply() }
+                    .setNeutralButton("Desativar") { _, _ -> prefs.edit().remove("key").apply() }.setNegativeButton("Cancelar", null).show()
+            })
 
             addView(hudButton("PHONE PERMISSIONS (CALL / CONTACTS / SMS)") {
                 requestPhonePermissions()
@@ -497,7 +512,7 @@ class SettingsActivity : AppCompatActivity() {
             addView(ttsStatusView)
             addView(hudButton("TEST VOICE") {
                 ttsStatusView.text = "Speaking…"
-                tts.speak("Jarvis voice online, sir.")
+                tts.speak("JARVIS operacional. Estou a ouvir.")
                 uiScope.launch {
                     delay(1500)
                     ttsStatusView.text = tts.engineStatus()
@@ -642,7 +657,7 @@ class SettingsActivity : AppCompatActivity() {
         })
 
         root.addView(sectionCard {
-            addView(sectionTitle("Remembered Note"))
+            addView(sectionTitle("Última nota (versão original)"))
             noteText = bodyText(memory.recall("last_note") ?: "(nothing remembered yet)")
             addView(noteText)
             addView(hudButton("CLEAR NOTE") {
@@ -694,6 +709,7 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun languageLabel(): String = when (settings.getAssistantLanguage().lowercase()) {
+        "pt", "pt-pt" -> "IDIOMA: PORTUGUÊS (PORTUGAL)"
         "hi", "hi-in", "hindi" -> "SPEECH LANGUAGE: HINDI"
         "en", "en-in", "english" -> "SPEECH LANGUAGE: ENGLISH (INDIA)"
         "en-gb" -> "SPEECH LANGUAGE: ENGLISH (UK)"
@@ -703,7 +719,8 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun cycleLanguage(): String {
         val next = when (settings.getAssistantLanguage().lowercase()) {
-            "auto", "" -> "en"
+            "pt", "pt-pt" -> "en"
+            "auto", "" -> "pt-PT"
             "en", "en-in", "english" -> "hi"
             "hi", "hi-in", "hindi" -> "en-GB"
             "en-gb" -> "hinglish"

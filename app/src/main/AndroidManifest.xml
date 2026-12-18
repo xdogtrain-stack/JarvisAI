@@ -14,20 +14,12 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.CALL_PHONE" />
-    <uses-permission android:name="android.permission.SEND_SMS" />
-    <uses-permission android:name="android.permission.READ_SMS" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission android:name="android.permission.READ_CONTACTS" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
@@ -59,7 +51,7 @@
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:label="Jarvis"
+        android:label="Jarvis PT"
         android:theme="@style/Theme.Jarvis">
 
         <activity
@@ -75,7 +67,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -89,7 +81,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_01"
             android:roundIcon="@mipmap/ic_pack_01"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -103,7 +95,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_02"
             android:roundIcon="@mipmap/ic_pack_02"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -117,7 +109,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_03"
             android:roundIcon="@mipmap/ic_pack_03"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -131,7 +123,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_04"
             android:roundIcon="@mipmap/ic_pack_04"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -145,7 +137,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_05"
             android:roundIcon="@mipmap/ic_pack_05"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -159,7 +151,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_06"
             android:roundIcon="@mipmap/ic_pack_06"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -173,7 +165,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_07"
             android:roundIcon="@mipmap/ic_pack_07"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -187,7 +179,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_08"
             android:roundIcon="@mipmap/ic_pack_08"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -201,7 +193,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_09"
             android:roundIcon="@mipmap/ic_pack_09"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -215,7 +207,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_10"
             android:roundIcon="@mipmap/ic_pack_10"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -229,7 +221,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_11"
             android:roundIcon="@mipmap/ic_pack_11"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -243,7 +235,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_12"
             android:roundIcon="@mipmap/ic_pack_12"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -257,7 +249,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_13"
             android:roundIcon="@mipmap/ic_pack_13"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -271,7 +263,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_14"
             android:roundIcon="@mipmap/ic_pack_14"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -285,7 +277,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_15"
             android:roundIcon="@mipmap/ic_pack_15"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -299,7 +291,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_16"
             android:roundIcon="@mipmap/ic_pack_16"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -313,7 +305,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_17"
             android:roundIcon="@mipmap/ic_pack_17"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -327,7 +319,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_18"
             android:roundIcon="@mipmap/ic_pack_18"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -341,7 +333,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_19"
             android:roundIcon="@mipmap/ic_pack_19"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -355,7 +347,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_20"
             android:roundIcon="@mipmap/ic_pack_20"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -369,7 +361,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_21"
             android:roundIcon="@mipmap/ic_pack_21"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -383,7 +375,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_22"
             android:roundIcon="@mipmap/ic_pack_22"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -397,7 +389,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_23"
             android:roundIcon="@mipmap/ic_pack_23"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -411,7 +403,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_24"
             android:roundIcon="@mipmap/ic_pack_24"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -425,7 +417,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_25"
             android:roundIcon="@mipmap/ic_pack_25"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -439,7 +431,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_26"
             android:roundIcon="@mipmap/ic_pack_26"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -453,7 +445,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_27"
             android:roundIcon="@mipmap/ic_pack_27"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -467,7 +459,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_28"
             android:roundIcon="@mipmap/ic_pack_28"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -481,7 +473,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_29"
             android:roundIcon="@mipmap/ic_pack_29"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -495,7 +487,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_30"
             android:roundIcon="@mipmap/ic_pack_30"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -509,7 +501,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_31"
             android:roundIcon="@mipmap/ic_pack_31"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -523,7 +515,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_32"
             android:roundIcon="@mipmap/ic_pack_32"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -537,7 +529,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_33"
             android:roundIcon="@mipmap/ic_pack_33"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -551,7 +543,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_34"
             android:roundIcon="@mipmap/ic_pack_34"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -565,7 +557,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_35"
             android:roundIcon="@mipmap/ic_pack_35"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -579,7 +571,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_36"
             android:roundIcon="@mipmap/ic_pack_36"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -593,7 +585,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_37"
             android:roundIcon="@mipmap/ic_pack_37"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -607,7 +599,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_38"
             android:roundIcon="@mipmap/ic_pack_38"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -621,7 +613,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_39"
             android:roundIcon="@mipmap/ic_pack_39"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -635,7 +627,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_40"
             android:roundIcon="@mipmap/ic_pack_40"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -649,7 +641,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_41"
             android:roundIcon="@mipmap/ic_pack_41"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -663,7 +655,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_42"
             android:roundIcon="@mipmap/ic_pack_42"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -677,7 +669,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_43"
             android:roundIcon="@mipmap/ic_pack_43"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -691,7 +683,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_44"
             android:roundIcon="@mipmap/ic_pack_44"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -705,7 +697,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_45"
             android:roundIcon="@mipmap/ic_pack_45"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -719,7 +711,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_46"
             android:roundIcon="@mipmap/ic_pack_46"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -733,7 +725,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_47"
             android:roundIcon="@mipmap/ic_pack_47"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -747,7 +739,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_48"
             android:roundIcon="@mipmap/ic_pack_48"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -761,7 +753,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_49"
             android:roundIcon="@mipmap/ic_pack_49"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -775,7 +767,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_pack_50"
             android:roundIcon="@mipmap/ic_pack_50"
-            android:label="Jarvis">
+            android:label="Jarvis PT">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -856,28 +848,10 @@
             android:foregroundServiceType="microphone"
             android:exported="false" />
 
-        <service
-            android:name=".accessibility.JarvisAccessibilityService"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_service_config" />
-        </service>
 
 
-        <service
-            android:name=".notifications.JarvisNotificationListener"
-            android:label="Jarvis Notification Access"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.service.notification.NotificationListenerService" />
-            </intent-filter>
-        </service>
+
+
         <receiver
             android:name=".util.ReminderReceiver"
             android:exported="false">

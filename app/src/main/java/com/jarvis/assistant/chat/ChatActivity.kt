@@ -108,7 +108,7 @@ class ChatActivity : AppCompatActivity(), AssistantForegroundService.AssistantLi
             } else false
         }
 
-        addBubble("Jarvis online. Type anything — offline commands work here too.", isUser = false)
+        addBubble("JARVIS pronto. Escreve ou fala comigo. As notas e os lembretes funcionam sem IA online.", isUser = false)
 
         val intent = Intent(this, AssistantForegroundService::class.java)
         startForegroundService(intent)

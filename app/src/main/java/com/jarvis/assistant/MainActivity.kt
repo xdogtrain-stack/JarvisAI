@@ -69,7 +69,7 @@ class MainActivity : AppCompatActivity(),
         } else {
             Toast.makeText(
                 this,
-                "Microphone permission chahiye — bina iske wake word kaam nahi karega.",
+                "Autoriza o microfone para ativar o JARVIS por voz.",
                 Toast.LENGTH_LONG
             ).show()
         }
@@ -200,18 +200,7 @@ class MainActivity : AppCompatActivity(),
         locationHelper = LocationHelper(this)
         weatherClient = WeatherClient(apiKey = BuildConfig.OPENWEATHER_API_KEY)
 
-        val startupPermissions = mutableListOf(
-            Manifest.permission.RECORD_AUDIO,
-            Manifest.permission.ACCESS_FINE_LOCATION,
-            Manifest.permission.ACCESS_COARSE_LOCATION,
-            // Needed for voice calling / messaging commands. Without these, a call
-            // command silently falls through to the cloud (and used to show an API error).
-            Manifest.permission.READ_CONTACTS,
-            Manifest.permission.CALL_PHONE,
-            Manifest.permission.SEND_SMS,
-            Manifest.permission.READ_SMS,
-            Manifest.permission.READ_PHONE_STATE
-        )
+        val startupPermissions = mutableListOf(Manifest.permission.RECORD_AUDIO)
         // Android 13+: without this the foreground-service notification is hidden.
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             startupPermissions.add(Manifest.permission.POST_NOTIFICATIONS)
@@ -220,7 +209,7 @@ class MainActivity : AppCompatActivity(),
 
         scheduleFeedbackPromptCheck()
         handleUnlockIntentIfPresent(intent)
-        maybePromptLaunchPermissions()
+        // No accessibility or overlay permission is required for local productivity.
     }
 
     /**
