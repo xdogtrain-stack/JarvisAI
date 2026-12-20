@@ -452,17 +452,115 @@ class SettingsActivity : AppCompatActivity() {
                 val pt = com.jarvis.assistant.util.PortugueseCommands(this@SettingsActivity)
                 androidx.appcompat.app.AlertDialog.Builder(this@SettingsActivity).setTitle("Organização pessoal").setMessage(pt.overview()).setPositiveButton("Fechar", null).show()
             })
-            addView(hudButton("CONFIGURAR GEMINI (OPCIONAL)") {
-                val key = EditText(this@SettingsActivity).apply {
-                    hint = "Chave da API do Gemini"
-                    inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+            val geminiPrefs = getSharedPreferences("jarvis_pt_cloud", MODE_PRIVATE)
+            addView(sectionTitle("Inteligência artificial · Gemini"))
+            val geminiStatus = bodyText("")
+            addView(geminiStatus)
+            fun savedKey(): String = geminiPrefs.getString("key", "").orEmpty()
+            fun refreshGeminiStatus() {
+                geminiStatus.text = if (savedKey().isBlank()) {
+                    "Gemini: sem chave guardada."
+                } else {
+                    "Gemini: chave guardada neste tablet.\n" +
+                        geminiPrefs.getString("test_status", "Ligação ainda não testada.").orEmpty()
                 }
-                val prefs = getSharedPreferences("jarvis_pt_cloud", MODE_PRIVATE)
-                androidx.appcompat.app.AlertDialog.Builder(this@SettingsActivity).setTitle("Gemini")
-                    .setMessage("A chave é guardada neste tablet. Só perguntas não reconhecidas localmente são enviadas ao Gemini. As notas não são enviadas automaticamente. A API tem limites e pode ter custos. Obtém uma chave no Google AI Studio.")
-                    .setView(key).setPositiveButton("Guardar") { _, _ -> prefs.edit().putString("key", key.text.toString().trim()).apply() }
-                    .setNeutralButton("Desativar") { _, _ -> prefs.edit().remove("key").apply() }.setNegativeButton("Cancelar", null).show()
-            })
+            }
+            refreshGeminiStatus()
+            lateinit var testGeminiButton: Button
+            lateinit var configureGeminiButton: Button
+            fun testGemini() {
+                val currentKey = savedKey()
+                if (currentKey.isBlank()) {
+                    refreshGeminiStatus()
+                    toast("Guarda primeiro a chave API do Gemini.")
+                    return
+                }
+                testGeminiButton.isEnabled = false
+                configureGeminiButton.isEnabled = false
+                geminiStatus.text = "Chave guardada. A testar a ligação ao Gemini…"
+                uiScope.launch {
+                    try {
+                        val result = kotlinx.coroutines.withContext(Dispatchers.IO) {
+                            com.jarvis.assistant.util.PortugueseGemini(this@SettingsActivity).testConnection()
+                        }
+                        if (savedKey() == currentKey) {
+                            geminiPrefs.edit().putString("test_status", result.message).apply()
+                            refreshGeminiStatus()
+                            toast(if (result.ok) "Ligação ao Gemini confirmada!" else "O teste falhou. Consulta o estado.")
+                        }
+                    } finally {
+                        testGeminiButton.isEnabled = true
+                        configureGeminiButton.isEnabled = true
+                    }
+                }
+            }
+            configureGeminiButton = hudButton("CONFIGURAR CHAVE GEMINI") {
+                val key = EditText(this@SettingsActivity).apply {
+                    hint = if (savedKey().isBlank()) "Cola aqui a chave API" else "Já existe uma chave — cola outra para substituir"
+                    inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                    setSingleLine(true)
+                    isSaveEnabled = false
+                }
+                val dialog = androidx.appcompat.app.AlertDialog.Builder(this@SettingsActivity)
+                    .setTitle("Configurar Gemini")
+                    .setMessage("A chave é privada e fica neste tablet. Se já estiver guardada, deixa o campo vazio para a manter. O teste envia uma pergunta curta à Google e está sujeito aos limites e custos da API.")
+                    .setView(key)
+                    .setPositiveButton("Guardar e testar", null)
+                    .setNeutralButton("Desativar", null)
+                    .setNegativeButton("Cancelar", null)
+                    .create()
+                dialog.show()
+                val saveButton = dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE)
+                val removeButton = dialog.getButton(android.content.DialogInterface.BUTTON_NEUTRAL)
+                saveButton.setOnClickListener {
+                    val entered = key.text.toString().trim()
+                    val candidate = entered.ifBlank { savedKey() }
+                    if (candidate.isBlank() || candidate.any { it.isWhitespace() || it.isISOControl() }) {
+                        key.error = "Introduz a chave API completa, sem espaços."
+                        return@setOnClickListener
+                    }
+                    saveButton.isEnabled = false
+                    removeButton.isEnabled = false
+                    key.isEnabled = false
+                    dialog.setCancelable(false)
+                    dialog.getButton(android.content.DialogInterface.BUTTON_NEGATIVE).isEnabled = false
+                    uiScope.launch {
+                        val stored = kotlinx.coroutines.withContext(Dispatchers.IO) {
+                            runCatching {
+                                geminiPrefs.edit().putString("key", candidate)
+                                    .remove("test_status").commit() && savedKey() == candidate
+                            }.getOrDefault(false)
+                        }
+                        if (stored) {
+                            key.text.clear()
+                            dialog.dismiss()
+                            refreshGeminiStatus()
+                            toast("Chave API guardada.")
+                            testGemini()
+                        } else {
+                            key.error = "Não foi possível gravar a chave. Tenta novamente."
+                            saveButton.isEnabled = true
+                            removeButton.isEnabled = true
+                            key.isEnabled = true
+                            dialog.setCancelable(true)
+                            dialog.getButton(android.content.DialogInterface.BUTTON_NEGATIVE).isEnabled = true
+                        }
+                    }
+                }
+                removeButton.setOnClickListener {
+                    if (geminiPrefs.edit().remove("key").remove("test_status").commit()) {
+                        key.text.clear()
+                        dialog.dismiss()
+                        refreshGeminiStatus()
+                        toast("Gemini desativado.")
+                    } else {
+                        toast("Não foi possível apagar a chave.")
+                    }
+                }
+            }
+            addView(configureGeminiButton)
+            testGeminiButton = hudButton("TESTAR LIGAÇÃO AO GEMINI") { testGemini() }
+            addView(testGeminiButton)
 
             addView(hudButton("PHONE PERMISSIONS (CALL / CONTACTS / SMS)") {
                 requestPhonePermissions()
