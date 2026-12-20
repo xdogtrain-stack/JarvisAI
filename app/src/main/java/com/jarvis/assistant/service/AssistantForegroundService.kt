@@ -782,7 +782,7 @@ class AssistantForegroundService : Service() {
             // instead when the reply is a code block or unusually long, while the full
             // text still reaches the screen via onResponse() above.
             val speechText = if (resultText.contains("```") || resultText.length > 400) {
-                "I've displayed the full details on screen for your review, sir."
+                if (SettingsManager(this@AssistantForegroundService).getAssistantLanguage().startsWith("pt", true)) "Deixei os detalhes no ecrã para consultares." else "I've displayed the full details on screen for your review, sir."
             } else {
                 resultText
             }
@@ -978,10 +978,15 @@ class AssistantForegroundService : Service() {
         }
 
         if (portuguese) {
+            val normalized = java.text.Normalizer.normalize(speech.lowercase(java.util.Locale("pt", "PT")), java.text.Normalizer.Form.NFD).replace(Regex("""\p{M}+"""), "").trim().trimEnd('?', '.', '!').trim()
+            if (normalized in setOf("resumo do dia", "resumo diario", "da me o resumo do dia", "da-me o resumo do dia", "faz o resumo do dia", "briefing")) {
+                val report = com.jarvis.assistant.util.BriefingHelper(this@AssistantForegroundService).build(includeWeather = true)
+                return report.text to false
+            }
             val answer = withContext(Dispatchers.IO) { com.jarvis.assistant.util.PortugueseCommands(this@AssistantForegroundService).handle(speech) }
             if (answer != null) return answer to false
-            val response = withContext(Dispatchers.IO) { com.jarvis.assistant.util.PortugueseGemini(this@AssistantForegroundService).ask(speech) }
-            return response to false
+            val response = withContext(Dispatchers.IO) { com.jarvis.assistant.util.PortugueseGemini(this@AssistantForegroundService).respond(speech) }
+            return response.message to response.ok
         }
 
         weatherReplyIfAsked(speech)?.let {

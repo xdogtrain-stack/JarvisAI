@@ -11,7 +11,7 @@ import java.util.Locale
 
 class CalendarHelper(private val context: Context) {
 
-    data class Event(val title: String, val startMs: Long, val location: String?)
+    data class Event(val title: String, val startMs: Long, val location: String?, val allDay: Boolean = false)
 
     fun hasPermission(): Boolean =
         ContextCompat.checkSelfPermission(context, android.Manifest.permission.READ_CALENDAR) ==
@@ -31,7 +31,8 @@ class CalendarHelper(private val context: Context) {
                 arrayOf(
                     CalendarContract.Instances.TITLE,
                     CalendarContract.Instances.BEGIN,
-                    CalendarContract.Instances.EVENT_LOCATION
+                    CalendarContract.Instances.EVENT_LOCATION,
+                    CalendarContract.Instances.ALL_DAY
                 ),
                 null, null,
                 "${CalendarContract.Instances.BEGIN} ASC"
@@ -39,11 +40,13 @@ class CalendarHelper(private val context: Context) {
                 val iTitle = c.getColumnIndex(CalendarContract.Instances.TITLE)
                 val iBegin = c.getColumnIndex(CalendarContract.Instances.BEGIN)
                 val iLoc = c.getColumnIndex(CalendarContract.Instances.EVENT_LOCATION)
+                val iAllDay = c.getColumnIndex(CalendarContract.Instances.ALL_DAY)
                 while (c.moveToNext() && events.size < limit) {
                     val title = if (iTitle >= 0) c.getString(iTitle) ?: "Event" else "Event"
                     val begin = if (iBegin >= 0) c.getLong(iBegin) else continue
                     val loc = if (iLoc >= 0) c.getString(iLoc) else null
-                    events.add(Event(title, begin, loc))
+                    val allDay = iAllDay >= 0 && c.getInt(iAllDay) != 0
+                    events.add(Event(title, begin, loc, allDay))
                 }
             }
         } catch (_: Exception) {

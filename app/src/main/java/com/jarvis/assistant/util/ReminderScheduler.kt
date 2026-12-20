@@ -17,8 +17,14 @@ class ReminderScheduler(private val context: Context) {
     fun scheduleInMinutes(minutes: Int, message: String): String {
         val pt = SettingsManager(context).getAssistantLanguage().startsWith("pt", true)
         if (minutes <= 0) return if (pt) "Indica uma hora válida." else "Please specify a valid time, sir."
+        return scheduleAt(System.currentTimeMillis() + minutes * 60_000L, message)
+    }
+
+    fun scheduleAt(triggerAt: Long, message: String): String {
+        val pt = SettingsManager(context).getAssistantLanguage().startsWith("pt", true)
+        if (triggerAt <= System.currentTimeMillis()) return if (pt) "Indica uma hora futura." else "Please specify a future time."
         if (pt && !NotificationManagerCompat.from(context).areNotificationsEnabled()) return "Ativa as notificações do JARVIS para receber lembretes."
-        val triggerAt = System.currentTimeMillis() + minutes * 60_000L
+        val minutes = ((triggerAt - System.currentTimeMillis()) / 60_000L).coerceAtLeast(1)
         val id = java.util.UUID.randomUUID().hashCode() and Int.MAX_VALUE
         val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val intent = Intent(context, ReminderReceiver::class.java).apply {
@@ -31,15 +37,16 @@ class ReminderScheduler(private val context: Context) {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         return try {
+            val exact = Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) {
+                if (exact) {
                     am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi)
                 } else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi)
             } else {
                 am.set(AlarmManager.RTC_WAKEUP, triggerAt, pi)
             }
             val note = message.ifBlank { "your reminder" }
-            if (pt) "Lembrete criado: $note." else "Understood, sir. I'll remind you about $note in $minutes minutes."
+            if (pt) "Lembrete criado: $note." + (if (!exact) " Aviso aproximado." else "") else "Understood, sir. I'll remind you about $note in $minutes minutes."
         } catch (_: SecurityException) {
             if (pt) "Não consegui criar o lembrete. Verifica as permissões de alarmes." else "Alarm permission is restricted, sir. Allow exact alarms in system settings."
         } catch (_: Exception) {

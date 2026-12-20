@@ -400,7 +400,8 @@ class ChatActivity : AppCompatActivity(), AssistantForegroundService.AssistantLi
     override fun onTranscript(text: String) {}
 
     override fun onResponse(text: String, fromCloud: Boolean) {
-        val prefix = if (fromCloud) "" else "[OFFLINE] "
+        val pt = com.jarvis.assistant.util.SettingsManager(this).getAssistantLanguage().startsWith("pt", true)
+        val prefix = if (fromCloud) (if (pt) "[GEMINI] " else "[ONLINE] ") else (if (pt) "[LOCAL] " else "[OFFLINE] ")
         addBubble(prefix + text, isUser = false)
     }
 

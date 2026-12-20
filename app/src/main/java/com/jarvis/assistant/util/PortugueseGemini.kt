@@ -41,7 +41,8 @@ class PortugueseGemini(context: Context) {
         return if (result.ok) Result(true, "Ligação ao Gemini confirmada. Modelo: ${result.model}.", result.model) else result
     }
 
-    fun ask(text: String): String = query(text, test = false).message
+    fun respond(text: String): Result = query(text, test = false)
+    fun ask(text: String): String = respond(text).message
 
     private fun query(text: String, test: Boolean): Result {
         val key = prefs.getString("key", "").orEmpty().trim()
@@ -49,7 +50,7 @@ class PortugueseGemini(context: Context) {
         return try {
             val remembered = prefs.getString("working_model", "").orEmpty()
             val candidates = (listOf(remembered).filter { it in preferredModels } + preferredModels).distinct()
-            val prompt = if (test) text else "Responde em português de Portugal, de forma curta e natural para leitura em voz alta. Não afirmes ter criado notas, tarefas, lembretes ou executado ações. Para essas funções locais, sugere comandos que começam por anota, adiciona tarefa ou lembra-me. Pergunta: " + text
+            val prompt = if (test) text else "És o JARVIS, assistente pessoal do utilizador, com respostas geradas pelo Gemini. Responde em português de Portugal, breve e naturalmente para leitura em voz alta. Não tens acesso às notas, tarefas ou lembretes guardados no tablet. Nunca inventes o seu conteúdo, não afirmes que ficam na nuvem e não afirmes ter criado, consultado ou alterado dados ou executado ações. A organização pessoal é feita localmente: sugere anota, adiciona tarefa, mostra as notas ou lembra-me quando necessário. Pergunta: " + text
             val body = JSONObject().put("contents", JSONArray().put(JSONObject().put("parts", JSONArray().put(JSONObject().put("text", prompt)))))
             // A model can be listed by Google but still be unavailable to a brand-new API project.
             // Test generation directly and only fall back when a model endpoint returns 404.

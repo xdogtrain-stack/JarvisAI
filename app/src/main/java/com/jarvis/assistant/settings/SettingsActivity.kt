@@ -438,9 +438,7 @@ class SettingsActivity : AppCompatActivity() {
         root.addView(sectionCard {
             addView(sectionTitle("Voz e idioma"))
             addView(bodyText(
-                "Speech recognition uses the selected language. AUTO works best for " +
-                "Hindi-English mix (\"WhatsApp kholo\", \"call Pita ji\"). If a command " +
-                "isn't recognised, Jarvis automatically retries in the other language."
+                "O reconhecimento de voz utiliza o idioma selecionado. Escolhe português de Portugal para falares naturalmente com o JARVIS."
             ))
             lateinit var languageBtn: Button
             languageBtn = hudButton(languageLabel()) {
@@ -449,8 +447,7 @@ class SettingsActivity : AppCompatActivity() {
             }
             addView(languageBtn)
             addView(hudButton("NOTAS, TAREFAS E LEMBRETES") {
-                val pt = com.jarvis.assistant.util.PortugueseCommands(this@SettingsActivity)
-                androidx.appcompat.app.AlertDialog.Builder(this@SettingsActivity).setTitle("Organização pessoal").setMessage(pt.overview()).setPositiveButton("Fechar", null).show()
+                showProductivityDialog()
             })
             val geminiPrefs = getSharedPreferences("jarvis_pt_cloud", MODE_PRIVATE)
             addView(sectionTitle("Inteligência artificial · Gemini"))
@@ -599,7 +596,7 @@ class SettingsActivity : AppCompatActivity() {
                         speedLabel.text = "${"%.1f".format(speed)}x"
                     }
                     override fun onStartTrackingTouch(sb: SeekBar?) {}
-                    override fun onStopTrackingTouch(sb: SeekBar?) { tts.speak("Voice speed test.") }
+                    override fun onStopTrackingTouch(sb: SeekBar?) { tts.speak(if (settings.getAssistantLanguage().startsWith("pt", true)) "Teste da velocidade da voz." else "Voice speed test.") }
                 })
             })
         })
@@ -707,7 +704,7 @@ class SettingsActivity : AppCompatActivity() {
                             activeVoiceText.text = elevenVoiceSummaryText()
                             renderMaleVoices(voices)
                             toast("Male voice set to ${voice.name}")
-                            tts.speak("Voice updated to ${voice.name}, sir.")
+                            tts.speak(if (settings.getAssistantLanguage().startsWith("pt", true)) "Voz atualizada para ${voice.name}." else "Voice updated to ${voice.name}, sir.")
                         }
                     }
                     voiceListContainer.addView(row)
@@ -740,7 +737,7 @@ class SettingsActivity : AppCompatActivity() {
             }
 
             addView(hudButton("TEST MALE VOICE", filled = true) {
-                tts.speak("At your service, sir. All systems are online.")
+                tts.speak(if (settings.getAssistantLanguage().startsWith("pt", true)) "Estou ao teu dispor. Os sistemas estão operacionais." else "At your service, sir. All systems are online.")
             })
         })
 
@@ -773,6 +770,46 @@ class SettingsActivity : AppCompatActivity() {
         return ScrollView(this).apply {
             addView(root)
         }
+    }
+
+    private fun showProductivityDialog() {
+        val pt = com.jarvis.assistant.util.PortugueseCommands(this)
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(12), dp(20), dp(12))
+        }
+        container.addView(bodyText(pt.overview()))
+        val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle("Organização pessoal")
+            .setView(ScrollView(this).apply { addView(container) })
+            .setNegativeButton("Fechar", null)
+            .create()
+        fun addEntry(note: Boolean) {
+            dialog.dismiss()
+            val field = hudEditText("").apply { hint = if (note) "Escreve a tua nota" else "Escreve a tarefa" }
+            val entryDialog = androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(if (note) "Nova nota" else "Nova tarefa")
+                .setView(field)
+                .setPositiveButton("Guardar", null)
+                .setNegativeButton("Cancelar") { _, _ -> showProductivityDialog() }
+                .create()
+            entryDialog.show()
+            entryDialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                val value = field.text.toString().trim()
+                if (value.isBlank()) { field.error = "Escreve o conteúdo."; return@setOnClickListener }
+                toast(if (note) pt.addNote(value) else pt.addTask(value))
+                entryDialog.dismiss()
+                showProductivityDialog()
+            }
+        }
+        container.addView(hudButton("ADICIONAR NOTA") { addEntry(true) })
+        container.addView(hudButton("ADICIONAR TAREFA") { addEntry(false) })
+        container.addView(hudButton("COPIAR RESUMO") {
+            val clipboard = getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Organização pessoal", pt.overview()))
+            toast("Resumo copiado.")
+        })
+        dialog.show()
     }
 
     private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()

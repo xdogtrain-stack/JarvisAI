@@ -16,11 +16,11 @@ class WeatherClient(private val apiKey: String) {
 
     data class WeatherResult(val tempCelsius: Int, val condition: String)
 
-    suspend fun getWeather(lat: Double, lon: Double): WeatherResult? = withContext(Dispatchers.IO) {
+    suspend fun getWeather(lat: Double, lon: Double, language: String? = null): WeatherResult? = withContext(Dispatchers.IO) {
         if (apiKey.isBlank()) return@withContext null
 
         val url = "https://api.openweathermap.org/data/2.5/weather" +
-                "?lat=$lat&lon=$lon&units=metric&appid=$apiKey"
+                "?lat=$lat&lon=$lon&units=metric&appid=$apiKey" + (if (language == "pt") "&lang=pt" else "")
 
         try {
             val request = Request.Builder().url(url).build()
